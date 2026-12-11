@@ -1,0 +1,3474 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>富山県観光ウェブアンケート月次レポート｜令和8年11月</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --ink: #0d1b2a;
+    --ink-soft: #2c3e50;
+    --sub: #6c7a89;
+    --paper: #f6f9fa;
+    --paper-card: #ffffff;
+    --rule: #c9d6db;
+    --rule-soft: #e1eaee;
+    
+    /* インディゴブルー基調 (#253394) */
+    --primary: #253394;
+    --primary-deep: #161e5c;
+    --primary-soft: #4d5dbf;
+    
+    /* ティール基調 (#41B4B1) */
+    --teal: #41b4b1;
+    --teal-deep: #237371;
+    --teal-soft: #7dd1cf;
+    --teal-mist: #c0ebec;
+    
+    --gold: #b08840;
+    --warn: #c0563c;
+    --positive: #41b4b1;
+    --paper-accent: #e8f1f3;
+    --paper-tint: #d8e6eb;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* 旧版にあった html { scroll-behavior: smooth; } は削除した（意思決定記録 M項：非対応環境で目次リンクが無反応になる） */
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.85;
+    font-feature-settings: "palt";
+    font-size: 15px;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(37,51,148,0.05) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(65,180,177,0.05) 0%, transparent 40%);
+  }
+
+  /* ===== ヘッダー ===== */
+  .report-header {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--primary-deep) 60%, var(--teal-deep) 100%);
+    color: var(--paper);
+    padding: 70px 60px 60px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 6px solid var(--teal);
+  }
+  .report-header::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 360px;
+    height: 100%;
+    background:
+      linear-gradient(135deg, transparent 40%, rgba(125,209,207,0.18) 50%, transparent 60%),
+      linear-gradient(45deg, transparent 40%, rgba(176,136,64,0.10) 50%, transparent 60%);
+    pointer-events: none;
+  }
+  .header-tag {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    color: var(--teal-mist);
+    margin-bottom: 14px;
+    border-left: 2px solid var(--teal-soft);
+    padding-left: 12px;
+  }
+  .header-title {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-weight: 700;
+    font-size: 38px;
+    line-height: 1.35;
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+  .header-title .accent { color: var(--teal-mist); }
+  .header-subtitle {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: rgba(246,249,250,0.92);
+    margin-bottom: 30px;
+    letter-spacing: 0.06em;
+    line-height: 1.6;
+  }
+  .header-subtitle .accent { color: var(--teal-mist); font-weight: 500; }
+  .header-meta {
+    display: flex;
+    gap: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(246,249,250,0.15);
+    font-size: 13px;
+    color: rgba(246,249,250,0.7);
+    letter-spacing: 0.1em;
+    flex-wrap: wrap;
+  }
+  .header-meta strong { color: var(--paper); font-weight: 500; margin-right: 8px; }
+
+  .container { max-width: 1180px; margin: 0 auto; padding: 60px; }
+  section { margin-bottom: 80px; }
+
+  .section-label {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+  .section-lede {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+    max-width: 900px;
+    line-height: 1.9;
+  }
+
+  h3.sub-title {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 40px 0 18px;
+    padding-left: 14px;
+    border-left: 4px solid var(--teal);
+    line-height: 1.4;
+  }
+  p { margin-bottom: 16px; color: var(--ink-soft); }
+  p.lead { font-size: 16px; color: var(--ink); line-height: 1.95; }
+
+  /* KPIカード */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 50px; }
+  .kpi-card { background: var(--paper-card); border: 1px solid var(--rule); padding: 24px 22px 22px; position: relative; overflow: hidden; }
+  .kpi-card::before { content: ''; position: absolute; top: 0; left: 0; width: 40px; height: 3px; background: var(--teal); }
+  .kpi-label { font-size: 11px; letter-spacing: 0.2em; color: var(--sub); margin-bottom: 12px; font-weight: 500; }
+  .kpi-value { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 38px; font-weight: 700; color: var(--primary-deep); line-height: 1; margin-bottom: 8px; letter-spacing: -0.02em; }
+  .kpi-value .unit { font-size: 16px; color: var(--sub); font-weight: 500; margin-left: 4px; }
+  .kpi-value.small { font-size: 22px; }
+  .kpi-note { font-size: 12px; color: var(--sub); line-height: 1.6; }
+
+  /* サマリーボックス */
+  .summary-box { background: linear-gradient(135deg, var(--paper-card) 0%, var(--paper-accent) 100%); border: 1px solid var(--rule); padding: 36px 40px; margin: 40px 0; position: relative; }
+  .summary-box::before { content: '要旨'; position: absolute; top: -12px; left: 30px; background: var(--teal); color: var(--paper); font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 13px; letter-spacing: 0.3em; padding: 4px 16px; }
+  .summary-box ol { list-style: none; counter-reset: summary; margin-top: 8px; }
+  .summary-box li { counter-increment: summary; padding: 14px 0 14px 50px; position: relative; border-bottom: 1px dashed var(--rule); line-height: 1.85; color: var(--ink-soft); }
+  .summary-box li:last-child { border-bottom: none; }
+  .summary-box li::before { content: counter(summary, decimal-leading-zero); position: absolute; left: 0; top: 14px; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 700; color: var(--teal); font-size: 22px; line-height: 1; }
+  .summary-box strong { color: var(--ink); font-weight: 700; background: linear-gradient(transparent 70%, rgba(125,209,207,0.35) 70%); padding: 0 2px; }
+
+  /* チャート */
+  .chart-block { background: var(--paper-card); border: 1px solid var(--rule); padding: 30px 32px 28px; margin: 24px 0; }
+  .chart-block h5 { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-soft); }
+  .chart-block .chart-note { font-size: 11px; color: var(--sub); margin-bottom: 16px; padding-top: 4px; }
+  .chart-wrap { position: relative; height: 320px; }
+  .chart-wrap.tall { height: 400px; }
+  .chart-wrap.short { height: 240px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 24px 0; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 24px 0; }
+
+  /* クロス分析カード */
+  .attr-grid-gender { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .attr-card { background: var(--paper-card); border: 1px solid var(--rule); padding: 24px 26px; position: relative; }
+  .attr-card-header { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--rule-soft); }
+  .attr-card-title { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 18px; font-weight: 700; color: var(--ink); }
+  .attr-card-n { font-size: 11px; color: var(--sub); letter-spacing: 0.1em; }
+  .attr-card.female .attr-card-title { color: var(--teal-deep); }
+  .attr-card.male .attr-card-title { color: var(--primary-deep); }
+
+  .theme-list { list-style: none; margin: 0; }
+  .theme-list li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px dotted var(--rule-soft); font-size: 13px; }
+  .theme-list li:last-child { border-bottom: none; }
+  .theme-list .theme-name { color: var(--ink); }
+  .theme-list .theme-count { color: var(--sub); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .theme-list .theme-bar { width: 90px; height: 6px; background: var(--rule-soft); position: relative; overflow: hidden; }
+  .theme-list .theme-bar-fill { position: absolute; left: 0; top: 0; height: 100%; background: var(--primary); }
+  .attr-card.female .theme-bar-fill { background: var(--teal); }
+  .attr-card.male .theme-bar-fill { background: var(--primary); }
+
+  /* 引用 */
+  .quotes { margin: 18px 0 6px; padding: 18px 22px; background: var(--paper-accent); border-left: 3px solid var(--primary); }
+  .quotes.female { border-left-color: var(--teal); background: linear-gradient(90deg, rgba(125,209,207,0.10), transparent 80%); }
+  .quotes.male { border-left-color: var(--primary); background: linear-gradient(90deg, rgba(77,93,191,0.10), transparent 80%); }
+  .quotes-title { font-size: 11px; letter-spacing: 0.2em; color: var(--primary); margin-bottom: 10px; font-weight: 700; }
+  .quotes.female .quotes-title { color: var(--teal-deep); }
+  .quotes.male .quotes-title { color: var(--primary-deep); }
+  .quotes ul { list-style: none; }
+  .quotes li { padding: 6px 0 6px 18px; position: relative; color: var(--ink-soft); font-size: 13.5px; line-height: 1.75; font-family: 'Zen Kaku Gothic New', sans-serif; }
+  .quotes li::before { content: '「'; position: absolute; left: 0; top: 4px; color: var(--primary); font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 700; }
+  .quotes li::after { content: '」'; color: var(--primary); font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 700; }
+  .quotes.female li::before, .quotes.female li::after { color: var(--teal-deep); }
+  .quotes.male li::before, .quotes.male li::after { color: var(--primary-deep); }
+
+  /* 年代・同行者カード */
+  .age-row { display: grid; grid-template-columns: 180px 1fr 1.3fr; gap: 24px; padding: 26px 28px; background: var(--paper-card); border: 1px solid var(--rule); margin-bottom: 18px; align-items: start; }
+  .age-row-label { border-right: 1px solid var(--rule-soft); padding-right: 20px; }
+  .age-row-title { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 6px; line-height: 1.1; }
+  .age-row-n { font-size: 11px; color: var(--sub); letter-spacing: 0.1em; margin-bottom: 16px; }
+  .age-row-bar { background: var(--rule-soft); height: 4px; position: relative; }
+  .age-row-bar-fill { position: absolute; height: 100%; background: var(--primary); top: 0; left: 0; }
+
+  /* アクション提案 */
+  .action-section { background: linear-gradient(135deg, var(--ink) 0%, var(--primary-deep) 100%); color: var(--paper); margin: 60px -60px 0; padding: 80px 60px 90px; position: relative; }
+  .action-section .container { padding: 0; max-width: 1060px; }
+  .action-section .section-label { color: var(--teal-mist); }
+  .action-section .section-title { color: var(--paper); }
+  .action-section .section-lede { color: rgba(246,249,250,0.7); border-bottom-color: rgba(246,249,250,0.15); }
+
+  .action-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 30px; }
+  .action-card { background: rgba(246,249,250,0.04); border: 1px solid rgba(246,249,250,0.15); padding: 28px 28px 24px; position: relative; }
+  .action-num { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 13px; color: var(--teal-soft); letter-spacing: 0.3em; margin-bottom: 10px; }
+  .action-title { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 20px; font-weight: 700; color: var(--paper); margin-bottom: 14px; line-height: 1.4; }
+  .action-body { font-size: 13.5px; color: rgba(246,249,250,0.8); line-height: 1.85; }
+  .action-body strong { color: var(--teal-mist); font-weight: 500; }
+  .action-target { margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(246,249,250,0.2); font-size: 11px; color: rgba(246,249,250,0.55); letter-spacing: 0.15em; }
+  .action-target strong { color: var(--teal-soft); font-weight: 500; margin-right: 6px; }
+
+  /* フッター */
+  .report-footer { text-align: center; padding: 50px 30px 60px; font-size: 12px; color: var(--sub); letter-spacing: 0.15em; background: var(--paper); }
+  .report-footer .footer-mark { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 16px; color: var(--teal); margin-bottom: 12px; letter-spacing: 0.3em; }
+
+  /* 目次 */
+  .toc { background: var(--paper-card); border: 1px solid var(--rule); padding: 28px 36px; margin-bottom: 50px; }
+  .toc-title { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 13px; letter-spacing: 0.4em; color: var(--teal); margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-soft); }
+  .toc ol { list-style: none; counter-reset: toc; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 30px; }
+  .toc li { counter-increment: toc; position: relative; padding: 4px 0 4px 40px; }
+  .toc li::before { content: counter(toc, decimal-leading-zero); position: absolute; left: 0; top: 4px; font-family: 'Zen Kaku Gothic New', sans-serif; color: var(--teal); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; }
+  .toc a { color: var(--ink-soft); text-decoration: none; font-size: 14px; border-bottom: 1px solid transparent; transition: all 0.2s; }
+  .toc a:hover { color: var(--teal); border-bottom-color: var(--teal); }
+
+  /* ハイライトカード */
+  .highlight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 26px 0; }
+  .highlight-card { background: var(--paper-card); border: 1px solid var(--rule); padding: 26px 24px; position: relative; }
+  .highlight-rank { position: absolute; top: 18px; right: 22px; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 36px; color: var(--teal-mist); font-weight: 700; line-height: 1; opacity: 0.7; }
+  .highlight-rank.gold { color: var(--gold); opacity: 0.7; }
+  .highlight-title { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 6px; margin-right: 50px; line-height: 1.3; }
+  .highlight-count { font-size: 12px; color: var(--sub); margin-bottom: 12px; letter-spacing: 0.05em; }
+  .highlight-count .num { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 18px; color: var(--teal-deep); font-weight: 700; margin-right: 4px; }
+  .highlight-body { font-size: 13px; color: var(--ink-soft); line-height: 1.8; }
+
+  .chapter-divider { text-align: center; margin: 80px 0 50px; position: relative; }
+  .chapter-divider::before, .chapter-divider::after { content: ''; position: absolute; top: 50%; width: calc(50% - 80px); height: 1px; background: var(--rule); }
+  .chapter-divider::before { left: 0; }
+  .chapter-divider::after { right: 0; }
+  .chapter-divider span { font-family: 'Zen Kaku Gothic New', sans-serif; color: var(--teal); letter-spacing: 0.4em; font-size: 12px; }
+
+  /* ===== サイドバー関連（新規追加） ===== */
+  .sidebar-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: var(--teal);
+    color: var(--paper);
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .sidebar-toggle:hover {
+    background: var(--teal-deep);
+    transform: scale(1.05);
+  }
+  .sidebar-toggle .icon-bar {
+    width: 22px;
+    height: 2px;
+    background: var(--paper);
+    transition: 0.3s;
+  }
+  .sidebar-toggle .toggle-text {
+    font-size: 10px;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 320px;
+    height: 100%;
+    background: var(--paper-card);
+    box-shadow: -4px 0 15px rgba(0,0,0,0.1);
+    z-index: 1002;
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .sidebar.open {
+    right: 0;
+  }
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px;
+    border-bottom: 1px solid var(--rule-soft);
+    background: var(--paper-accent);
+  }
+  .sidebar-header .sidebar-title {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.3em;
+  }
+  .sidebar-close {
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: var(--sub);
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+  }
+  .sidebar-close:hover {
+    color: var(--ink);
+  }
+
+  .sidebar-nav {
+    padding: 20px 24px;
+  }
+  .sidebar-nav ol {
+    list-style: none;
+    counter-reset: sidebar-toc;
+  }
+  .sidebar-nav li {
+    position: relative;
+    padding: 12px 0 12px 36px;
+    border-bottom: 1px dotted var(--rule-soft);
+  }
+  .sidebar-nav li:last-child {
+    border-bottom: none;
+  }
+  .sidebar-nav li::before {
+    counter-increment: sidebar-toc;
+    content: counter(sidebar-toc, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 13px;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    color: var(--teal-soft);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+  .sidebar-nav a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 14px;
+    display: block;
+    transition: color 0.2s;
+  }
+  .sidebar-nav a:hover {
+    color: var(--teal);
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(13, 27, 42, 0.4);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+  }
+  .sidebar-overlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @media (max-width: 880px) {
+    .container { padding: 40px 22px; }
+    .report-header { padding: 50px 24px 40px; }
+    .header-title { font-size: 26px; }
+    .header-subtitle { font-size: 15px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .attr-grid-gender, .two-col { grid-template-columns: 1fr; }
+    .three-col, .highlight-grid, .action-cards { grid-template-columns: 1fr; }
+    .age-row { grid-template-columns: 1fr; }
+    .age-row-label { border-right: none; border-bottom: 1px solid var(--rule-soft); padding-bottom: 12px; padding-right: 0; }
+    .toc ol { grid-template-columns: 1fr; }
+    .action-section { margin: 40px -22px 0; padding: 50px 24px; }
+    .header-meta { flex-direction: column; gap: 10px; }
+
+    /* スマホ時のサイドバーボタン調整 */
+    .sidebar-toggle {
+      bottom: 20px;
+      right: 20px;
+      width: 54px;
+      height: 54px;
+    }
+    .sidebar-toggle .icon-bar { width: 18px; }
+    .sidebar-toggle .toggle-text { font-size: 9px; }
+    .sidebar { width: 280px; }
+  }
+  @media print {
+    body { background: white; }
+    .chart-block, .attr-card, .kpi-card { break-inside: avoid; }
+    section { break-inside: avoid-page; }
+    /* 印刷時はサイドバー関連を非表示 */
+    .sidebar-toggle, .sidebar, .sidebar-overlay { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<button id="sidebarToggle" class="sidebar-toggle" aria-label="目次を開く">
+  <span class="icon-bar"></span>
+  <span class="icon-bar"></span>
+  <span class="icon-bar"></span>
+  <span class="toggle-text">目次</span>
+</button>
+
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title">目 次</div>
+    <button id="sidebarClose" class="sidebar-close" aria-label="閉じる">×</button>
+  </div>
+  <nav class="sidebar-nav">
+    <ol>
+      <li><a href="#chap1">11月の概況と要旨</a></li>
+      <li><a href="#chap2">回答者プロフィール</a></li>
+      <li><a href="#chap3">11月を彩るトピック</a></li>
+      <li><a href="#chap4">性別で見る感動と課題</a></li>
+      <li><a href="#chap5">年代で見る感動と課題</a></li>
+      <li><a href="#chap6">同行者で見る感動と課題</a></li>
+      <li><a href="#chap7">アクション提案</a></li>
+    </ol>
+  </nav>
+</aside>
+<header class="report-header">
+  <div class="header-tag">TOYAMA TOURISM WEB SURVEY ｜ MONTHLY REPORT</div>
+  <h1 class="header-title">富山県観光ウェブアンケート<br>令和8年11月分 月次レポート</h1>
+  <p class="header-subtitle">黒部の紅葉と冬の味覚<span class="accent"> 「トロッコ・ブリ・カニ」の月。</span></p>
+  <div class="header-meta">
+    <span><strong>集計期間</strong>令和8年11月</span>
+    <span><strong>有効回答数</strong>n＝1,194件</span>
+    <span><strong>調査主体</strong>公益社団法人とやま観光推進機構</span>
+    <span><strong>発行</strong>令和8年12月</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <div class="toc-title">目 次</div>
+    <ol>
+      <li><a href="#chap1">11月の概況と要旨</a></li>
+      <li><a href="#chap2">回答者プロフィール</a></li>
+      <li><a href="#chap3">11月を彩るトピック</a></li>
+      <li><a href="#chap4">性別で見る感動と課題</a></li>
+      <li><a href="#chap5">年代で見る感動と課題</a></li>
+      <li><a href="#chap6">同行者で見る感動と課題</a></li>
+      <li><a href="#chap7">アクション提案</a></li>
+    </ol>
+  </nav>
+
+  <section id="chap1">
+    <div class="section-label">CHAPTER 01</div>
+    <h2 class="section-title">11月の概況と要旨</h2>
+    <p class="section-lede">本月は1,194⁠件の有効回答を得た。観光では黒部峡谷鉄道が小分類の首位となり、その比率は4⁠月以降で最も高い。紅葉の比率も最も高くなった。食ではブリとカニの比率がいずれも4⁠月以降で最も高い。困りごとでは二次交通が最多である一方、天候・服装や寒さ・雪の比率が4⁠月以降で最も高くなった。</p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">有効回答数</div>
+        <div class="kpi-value">1,194<span class="unit">件</span></div>
+        
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">県外来訪者比率</div>
+        <div class="kpi-value">80.6<span class="unit">%</span></div>
+        <div class="kpi-note">県外962件／県内232件</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">最多自由記述テーマ（食）</div>
+        <div class="kpi-value">海の幸</div>
+        <div class="kpi-note">548件／寿司・ご飯もの202⁠件が続く</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">最多自由記述テーマ（観光）</div>
+        <div class="kpi-value">山岳・峡谷</div>
+        <div class="kpi-note">193件／海岸・富山湾98⁠件が続く</div>
+      </div>
+    </div>
+
+    <div class="summary-box">
+      <ol>
+        
+        <li>有効回答は<strong>1,194⁠件</strong>で、前月より増えた。県外居住者は<strong>80.6⁠%</strong>で、比率は4⁠月以降で最も低い。居住地ブロックでは関東が27.6⁠%で最多、中部226⁠件、近畿183⁠件が続く。富山県内の居住者は232⁠件で、比率は4⁠月以降で最も高い。</li>
+        
+        <li>回答者は<strong>女性689⁠件・男性490⁠件</strong>。年代では50⁠代が367⁠件で最多（前月は60⁠代）、60⁠代346⁠件が続き、70⁠代以上の比率は4⁠月以降で最も高い。同行者は夫婦・カップルが489⁠件で最多、大人の家族242⁠件が続き、大人の家族と友人・知人の比率はいずれも4⁠月以降で最も高い。<strong>宿泊は1⁠泊が61.9⁠%</strong>で、前月から比率が上昇した。宿泊先は富山市が最多で、黒部市と南砺市の比率はいずれも4⁠月以降で最も高い。</li>
+        
+        <li>食のテーマは大分類で<strong>海の幸が548⁠件</strong>と首位で、比率は前月から上昇した。小分類では<strong>寿司が171⁠件（19.5⁠%）</strong>で首位に戻り、刺身・海鮮丼164⁠件、シロエビ131⁠件が続く。<strong>ブリは87⁠件、カニは86⁠件</strong>で、いずれも前月から大きく上昇し、比率は4⁠月以降で最も高い。</li>
+        
+        <li>観光のテーマは大分類で<strong>山岳・峡谷が193⁠件</strong>と首位で、温泉の比率は4⁠月以降で最も高い。小分類では<strong>黒部峡谷鉄道が93⁠件（11.6⁠%）</strong>で首位となり、比率は4⁠月以降で最も高い。温泉（その他・全般）62⁠件、雨晴海岸54⁠件、立山連峰の眺望52⁠件が続く。紅葉・秋の景観は21⁠件で比率が最も高く、立山黒部アルペンルートは17⁠件で比率が4⁠月以降で最も低い。</li>
+        
+        <li>困りごとは<strong>二次交通が118⁠件（29.2⁠%）</strong>で最多だが、比率は前月から低下した。小分類では公共交通の本数・接続が54⁠件で最多、宿泊施設45⁠件、天候・服装44⁠件、道路状況36⁠件が続き、後の3つはいずれも比率が4⁠月以降で最も高い。<strong>寒さ・雪は13⁠件</strong>で、4⁠月以降で最も多い。</li>
+        
+      </ol>
+    </div>
+  </section>
+
+  <section id="chap2">
+    <div class="section-label">CHAPTER 02</div>
+    <h2 class="section-title">回答者プロフィール</h2>
+    <p class="section-lede">本月の回答者は、県外から訪れる夫婦・カップルが最多である点は前月までと同じだが、県内居住者と70⁠代以上の比率が4⁠月以降で最も高い。同行者では大人の家族と友人・知人の比率が最も高い。宿泊は1⁠泊が過半数を占める。宿泊先は富山市が最多で、黒部市・南砺市の比率が4⁠月以降で最も高い。</p>
+
+    <div class="two-col">
+      <div class="chart-block">
+        <h5>居住地（地域ブロック別）</h5>
+        <div class="chart-note">県外居住者が80.6⁠%で、4⁠月以降で最も低い。関東が27.6⁠%で最多ブロック。</div>
+        <div class="chart-wrap"><canvas id="chartRegion"></canvas></div>
+      </div>
+      <div class="chart-block">
+        <h5>性別</h5>
+        <div class="chart-note">女性689⁠件・男性490⁠件。女性が多い構成は前月までと同じ。</div>
+        <div class="chart-wrap"><canvas id="chartGender"></canvas></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="chart-block">
+        <h5>年代分布</h5>
+        <div class="chart-note">50⁠代が367⁠件で最多。70⁠代以上の比率は4⁠月以降で最も高い。</div>
+        <div class="chart-wrap"><canvas id="chartAge"></canvas></div>
+      </div>
+      <div class="chart-block">
+        <h5>同行者構成</h5>
+        <div class="chart-note">夫婦・カップルが最多。大人の家族の比率は4⁠月以降で最も高い。</div>
+        <div class="chart-wrap"><canvas id="chartCompanion"></canvas></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="chart-block">
+        <h5>県内宿泊数</h5>
+        <div class="chart-note">1⁠泊が61.9⁠%で、前月から上昇した。宿泊しない人の比率は4⁠月以降で最も低い。</div>
+        <div class="chart-wrap short"><canvas id="chartStay"></canvas></div>
+      </div>
+      <div class="chart-block">
+        <h5>宿泊先（市町村別・延べ件数）</h5>
+        <div class="chart-note">富山市が408⁠件で最多。氷見市214⁠件、黒部市145⁠件が続く。</div>
+        <div class="chart-wrap short"><canvas id="chartStayLoc"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chap3">
+    <div class="section-label">CHAPTER 03</div>
+    <h2 class="section-title">11月を彩るトピック</h2>
+    
+
+    <h3 class="sub-title">冬の味覚 ― ブリとカニの比率が4⁠月以降で最も高い</h3>
+    <div class="chart-block">
+      <h5>「最も幸せに感じた食べ物」テーマ別言及件数</h5>
+      <div class="chart-note">複数キーワードを含む回答は重複カウント／有効回答875件中</div>
+      <div class="chart-wrap tall"><canvas id="chartFood"></canvas></div>
+    </div>
+
+    <div class="highlight-grid">
+      
+      <div class="highlight-card">
+        
+        <div class="highlight-title">寿司</div>
+        <div class="highlight-count"><span class="num">171</span>件の言及</div>
+        <div class="highlight-body">小分類の首位に戻った。「なんといってもお寿司が美味しすぎました！」と味を挙げる記述や、「やはり富山の回転寿司はレベルが高いです。」のように回転寿司を評価する記述がある。一方、困りごとの欄には、寿司店の行列や予約枠の終了で食べられなかったという記述も見られた。</div>
+      </div>
+      
+      <div class="highlight-card">
+        
+        <div class="highlight-title">ブリ</div>
+        <div class="highlight-count"><span class="num">87</span>件の言及</div>
+        <div class="highlight-body">「ブリ」とのみ書く記述が多いが、「鰤しゃぶが美味しかったです！これぞ富山という味でした！」「ブリの刺身、バイ貝や各種魚のカマの煮付け」のように食べ方を挙げる記述がある。氷見市に宿泊した回答者で挙げる比率が高く、この傾向は他の月でも見られる。11⁠月20⁠日には「ひみ寒ぶり」の今季の出荷が始まった。</div>
+      </div>
+      
+      <div class="highlight-card">
+        
+        <div class="highlight-title">カニ</div>
+        <div class="highlight-count"><span class="num">86</span>件の言及</div>
+        <div class="highlight-body">過半数は種類を書かず「カニ」「かに」などとした記述で、紅ズワイガニ、本ズワイガニ、香箱ガニを挙げる記述もある。「紅ズワイガニ一人一杯」のように一杯を食べたことや、「お寿司（特に香箱蟹のお寿司）」のように冬の時期の種類を挙げる記述がある。比率は前月から大きく上昇し、4⁠月以降で最も高い。</div>
+      </div>
+      
+    </div>
+
+    <h3 class="sub-title">晩秋の観光 ― 黒部峡谷鉄道が首位、紅葉の比率も最も高い</h3>
+    <div class="chart-block">
+      <h5>「最も幸せに感じた観光地・体験」テーマ別言及件数</h5>
+      <div class="chart-note">複数キーワードを含む回答は重複カウント／有効回答803件中</div>
+      <div class="chart-wrap tall"><canvas id="chartSight"></canvas></div>
+    </div>
+
+    <div class="highlight-grid">
+      
+      <div class="highlight-card">
+        
+        <div class="highlight-title">黒部峡谷鉄道</div>
+        <div class="highlight-count"><span class="num">93</span>件の言及</div>
+        <div class="highlight-body">10⁠月1⁠日に全線の運行が再開され、比率は前月からさらに上昇した。「トロッコ列車で紅葉や雪景色を見ることが出来て、沢山自然を感じる事ができました。」のように紅葉と合わせた記述や、「トロッコ列車，行き帰り飽きることなく，往復2⁠時間があっという間だった」と乗車そのものを挙げる記述がある。黒部市に宿泊した回答者で挙げる比率が高い。</div>
+      </div>
+      
+      <div class="highlight-card">
+        
+        <div class="highlight-title">立山連峰の眺望</div>
+        <div class="highlight-count"><span class="num">52</span>件の言及</div>
+        <div class="highlight-body">「民宿の近くの海岸からの雪化粧した立山連峰の眺め．」「快晴の中、雨晴海岸から眺めた立山連峰の雪景色。」のように、雪をまとった山並みを海岸から望んだ記述や、「富山市内から見えた雪山」のように市街地から望んだ記述がある。比率は前月から上昇した。</div>
+      </div>
+      
+      <div class="highlight-card">
+        
+        <div class="highlight-title">紅葉・秋の景観</div>
+        <div class="highlight-count"><span class="num">21</span>件の言及</div>
+        <div class="highlight-body">黒部峡谷・宇奈月の紅葉が半数近くを占め、「宇奈月渓谷の紅葉 立山連峰 山あいの温泉」のように温泉と合わせた記述がある。このほか「庄川峡の紅葉」「紅葉の称名滝」など県内各地の紅葉が挙げられた。比率は4⁠月以降で最も高い。</div>
+      </div>
+      
+    </div>
+
+    <p class="lead" style="margin-top: 24px;">食は寿司、刺身・海鮮丼、シロエビが上位を占めたまま、ブリとカニが大きく伸びた。観光は黒部峡谷鉄道が首位となり、紅葉と雪の立山連峰がともに挙げられ、秋と冬の景色が重なる月となった。</p>
+  </section>
+
+  <div class="chapter-divider"><span>属 性 別 ・ 詳 細 分 析</span></div>
+
+  <section id="chap4">
+    <div class="section-label">CHAPTER 04</div>
+    <h2 class="section-title">性別で見る感動と課題</h2>
+    <p class="section-lede">回答者は女性689⁠件・男性490⁠件である。食の上位は、女性が刺身・海鮮丼、寿司、シロエビの順、男性が寿司、刺身・海鮮丼、ブリの順である。観光は男女とも黒部峡谷鉄道が最多である。困りごとは、女性では公共交通の本数・接続と宿泊施設が同数で最多、男性では混雑・渋滞・行列が最多である。女性は二次交通を挙げる比率が男性より高く、この傾向は他の月でも見られる。</p>
+
+    
+
+    
+    <h3 class="sub-title">① ポジティブな感動 ― 観光・体験</h3>
+    <div class="attr-grid-gender">
+      
+      
+      <div class="attr-card female">
+        <div class="attr-card-header">
+          <div class="attr-card-title">女性</div>
+          <div class="attr-card-n">n = 689</div>
+        </div>
+        
+        
+        
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">黒部峡谷鉄道</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%"></span></span>
+            <span class="theme-count">65件 / 9.4%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">温泉（その他・全般）</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:57%"></span></span>
+            <span class="theme-count">37件 / 5.4%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">雨晴海岸</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:51%"></span></span>
+            <span class="theme-count">33件 / 4.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">立山連峰の眺望</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:49%"></span></span>
+            <span class="theme-count">32件 / 4.6%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">富山市ガラス美術館</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:38%"></span></span>
+            <span class="theme-count">25件 / 3.6%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿・ホテル滞在</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:30%"></span></span>
+            <span class="theme-count">19件 / 2.8%</span>
+          </li>
+          
+        </ul>
+        
+        <div class="quotes female">
+          <div class="quotes-title">感動の声</div>
+          <ul>
+            
+            <li>雨晴海岸、海が透き通っていて綺麗だった。</li>
+            
+            <li>ほたるいかミュージアム、ミラージュランド、魚津水族館で楽しめました</li>
+            
+            <li>トロッコ列車，行き帰り飽きることなく，往復2時間があっという間だった</li>
+            
+          </ul>
+        </div>
+      </div>
+      
+      
+      <div class="attr-card male">
+        <div class="attr-card-header">
+          <div class="attr-card-title">男性</div>
+          <div class="attr-card-n">n = 490</div>
+        </div>
+        
+        
+        
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">黒部峡谷鉄道</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%"></span></span>
+            <span class="theme-count">26件 / 5.3%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">温泉（その他・全般）</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:96%"></span></span>
+            <span class="theme-count">25件 / 5.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">雨晴海岸</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:81%"></span></span>
+            <span class="theme-count">21件 / 4.3%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">立山連峰の眺望</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:77%"></span></span>
+            <span class="theme-count">20件 / 4.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿・ホテル滞在</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:74%"></span></span>
+            <span class="theme-count">19件 / 3.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">氷見エリア</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:38%"></span></span>
+            <span class="theme-count">10件 / 2.0%</span>
+          </li>
+          
+        </ul>
+        
+        <div class="quotes male">
+          <div class="quotes-title">感動の声</div>
+          <ul>
+            
+            <li>富山市ガラス美術館の展示物には感動しました、圧倒されました。</li>
+            
+            <li>快晴の中、雨晴海岸から眺めた立山連峰の雪景色。</li>
+            
+            <li>比美乃江公園 展望台から見る富山湾、北アルプス</li>
+            
+          </ul>
+        </div>
+      </div>
+      
+    </div>
+    
+    
+    <h3 class="sub-title">② ポジティブな感動 ― 食</h3>
+    <div class="attr-grid-gender">
+      
+      
+      <div class="attr-card female">
+        <div class="attr-card-header">
+          <div class="attr-card-title">女性</div>
+          <div class="attr-card-n">n = 689</div>
+        </div>
+        
+        
+        
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">刺身・海鮮丼</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%"></span></span>
+            <span class="theme-count">104件 / 15.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">寿司</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:95%"></span></span>
+            <span class="theme-count">99件 / 14.4%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">シロエビ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:89%"></span></span>
+            <span class="theme-count">92件 / 13.4%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">カニ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:55%"></span></span>
+            <span class="theme-count">57件 / 8.3%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">ブリ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:38%"></span></span>
+            <span class="theme-count">40件 / 5.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿・ホテルの食事</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:34%"></span></span>
+            <span class="theme-count">36件 / 5.2%</span>
+          </li>
+          
+        </ul>
+        
+        <div class="quotes female">
+          <div class="quotes-title">感動の声</div>
+          <ul>
+            
+            <li>海鮮もの（寿司、白エビ天ぷら＆コロッケ）</li>
+            
+            <li>お寿司、特に白エビの唐揚げ、のどぐろのあぶり</li>
+            
+            <li>あじのなめろうとお宿で食べたすき焼きのお肉</li>
+            
+          </ul>
+        </div>
+      </div>
+      
+      
+      <div class="attr-card male">
+        <div class="attr-card-header">
+          <div class="attr-card-title">男性</div>
+          <div class="attr-card-n">n = 490</div>
+        </div>
+        
+        
+        
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">寿司</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%"></span></span>
+            <span class="theme-count">72件 / 14.7%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">刺身・海鮮丼</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:82%"></span></span>
+            <span class="theme-count">59件 / 12.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">ブリ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:65%"></span></span>
+            <span class="theme-count">47件 / 9.6%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">シロエビ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:52%"></span></span>
+            <span class="theme-count">37件 / 7.6%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">カニ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:39%"></span></span>
+            <span class="theme-count">28件 / 5.7%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿・ホテルの食事</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:31%"></span></span>
+            <span class="theme-count">22件 / 4.5%</span>
+          </li>
+          
+        </ul>
+        
+        <div class="quotes male">
+          <div class="quotes-title">感動の声</div>
+          <ul>
+            
+            <li>宿泊先や寿司屋で味わった白エビ ブリ 紅ズワイガニ バイ貝 昆布締め等の海鮮 氷見牛 氷見うどん他</li>
+            
+            <li>お寿司(回転寿司)と一階レストランの地元グルメが食べれたのがよかったです</li>
+            
+            <li>静かな旅館でゆっくり温泉に浸かって料理も堪能して心の洗濯ができたこと。</li>
+            
+          </ul>
+        </div>
+      </div>
+      
+    </div>
+    
+
+    <h3 class="sub-title">③ 課題・改善要望</h3>
+    <p>困りごとの内訳を性別で見ると、女性では公共交通の本数・接続と宿泊施設が同数で最多である。男性では混雑・渋滞・行列が最多で、公共交通の本数・接続が続く。</p>
+    <div class="attr-grid-gender">
+      
+      
+      <div class="attr-card female">
+        <div class="attr-card-header">
+          <div class="attr-card-title">女性</div>
+          <div class="attr-card-n">n = 689</div>
+        </div>
+        
+        
+        
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">公共交通の本数・接続</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%"></span></span>
+            <span class="theme-count">38件 / 5.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿泊施設</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%"></span></span>
+            <span class="theme-count">38件 / 5.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">天候・服装</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:84%"></span></span>
+            <span class="theme-count">32件 / 4.6%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">道路状況</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:58%"></span></span>
+            <span class="theme-count">22件 / 3.2%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">駐車場</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:45%"></span></span>
+            <span class="theme-count">17件 / 2.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">混雑・渋滞・行列</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:42%"></span></span>
+            <span class="theme-count">16件 / 2.3%</span>
+          </li>
+          
+        </ul>
+        
+        <div class="quotes female">
+          <div class="quotes-title">課題の声</div>
+          <ul>
+            
+            <li>日曜日、海鮮系のお店がほとんどお休みでした</li>
+            
+            <li>別行動の同行者が道路の幅が広いのにラインがなく、どこを走っていいのかわかりにくかったと言っていました。電車、路面電車などはグーグルマップを頼りにすぐ探せました。</li>
+            
+            <li>道路の工事中が多く、迂回する事が多かった。</li>
+            
+          </ul>
+        </div>
+      </div>
+      
+      
+      <div class="attr-card male">
+        <div class="attr-card-header">
+          <div class="attr-card-title">男性</div>
+          <div class="attr-card-n">n = 490</div>
+        </div>
+        
+        
+        
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">混雑・渋滞・行列</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%"></span></span>
+            <span class="theme-count">16件 / 3.3%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">公共交通の本数・接続</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:94%"></span></span>
+            <span class="theme-count">15件 / 3.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">道路状況</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:88%"></span></span>
+            <span class="theme-count">14件 / 2.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">駐車場</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:88%"></span></span>
+            <span class="theme-count">14件 / 2.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">天候・服装</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:73%"></span></span>
+            <span class="theme-count">12件 / 2.4%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">案内表示・標識</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:73%"></span></span>
+            <span class="theme-count">12件 / 2.4%</span>
+          </li>
+          
+        </ul>
+        
+        <div class="quotes male">
+          <div class="quotes-title">課題の声</div>
+          <ul>
+            
+            <li>新幹線、あいの風鉄道と氷見線の乗り継ぎで時間をつぶすことになって、残念。仕 特に高岡駅で、中途半端な時間が生じました。駅にいながら、多少なりともおもしろいことがあればいいのですが。</li>
+            
+            <li>人が多くて食事をするのに制約が多かった。</li>
+            
+            <li>予定していた11:30開店の寿司屋の午前枠が10:15でなくなって食べられなかった。他もどこも長蛇の列だった。寿司県を謳うのであれば何とかしないと初めての観光客は不満を持って帰ると思う</li>
+            
+          </ul>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section id="chap5">
+    <div class="section-label">CHAPTER 05</div>
+    <h2 class="section-title">年代で見る感動と課題</h2>
+    <p class="section-lede">50⁠代と60⁠代が回答の中心で、70⁠代以上の比率は4⁠月以降で最も高い。観光は50⁠代・60⁠代で黒部峡谷鉄道が最多、70⁠代以上では温泉（その他・全般）が最多である。60⁠代では刺身・海鮮丼を挙げる比率が他の年代より高く、この傾向は他の月でも見られる。年代別の件数は項目ごとには少なく、年代間の差として強調できる項目は限られる。</p>
+
+    
+    
+
+    
+
+    
+    <h3 class="sub-title">① ポジティブな感動 ― 観光・体験</h3>
+    
+    
+    
+      
+        
+      
+    
+      
+        
+      
+    
+      
+        
+      
+    
+      
+        
+      
+    
+      
+    
+      
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">20代</div>
+        <div class="age-row-n">n = 57</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:16%; background:#7dd1cf;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">雨晴海岸</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#7dd1cf;"></span></span>
+            <span class="theme-count">6件 / 10.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">黒部峡谷鉄道</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:67%; background:#7dd1cf;"></span></span>
+            <span class="theme-count">4件 / 7.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">立山連峰の眺望</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:33%; background:#7dd1cf;"></span></span>
+            <span class="theme-count">2件 / 3.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">温泉（その他・全般）</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:17%; background:#7dd1cf;"></span></span>
+            <span class="theme-count">1件 / 1.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿・ホテル滞在</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:17%; background:#7dd1cf;"></span></span>
+            <span class="theme-count">1件 / 1.8%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#7dd1cf;">
+          <div class="quotes-title" style="color:#7dd1cf;">声の抜粋</div>
+          <ul>
+            
+            <li>雨晴海岸、海が透き通っていて綺麗だった。</li>
+            
+            <li>様々な場所に行ったが、その間に見えた立山連峰に何よりも感動した気がする。</li>
+            
+            <li>雨晴海岸です。富山ならではの美しい海岸風景を家族で眺められたことが、今回の旅行で特に心に残っています。鉄道が大好きな2歳の息子と氷見線を利用して訪れることができ、移動時間も含めて素敵な旅の思い出になりました。息子の成長に合わせて再び訪れ、季節ごとに異なる風景を家族写真に残していきたいです。</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">30代</div>
+        <div class="age-row-n">n = 102</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:28%; background:#41b4b1;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">黒部峡谷鉄道</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#41b4b1;"></span></span>
+            <span class="theme-count">9件 / 8.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿・ホテル滞在</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:56%; background:#41b4b1;"></span></span>
+            <span class="theme-count">5件 / 4.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">富山市ガラス美術館</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:44%; background:#41b4b1;"></span></span>
+            <span class="theme-count">4件 / 3.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宇奈月温泉</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:44%; background:#41b4b1;"></span></span>
+            <span class="theme-count">4件 / 3.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">雨晴海岸</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:33%; background:#41b4b1;"></span></span>
+            <span class="theme-count">3件 / 2.9%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#41b4b1;">
+          <div class="quotes-title" style="color:#41b4b1;">声の抜粋</div>
+          <ul>
+            
+            <li>ほたるいかミュージアム、ミラージュランド、魚津水族館で楽しめました</li>
+            
+            <li>今回は富山運河環水公園に初めて行きましたが夜はライトアップされてて素敵な公園でした。また市内電車にも今回初めて乗り、レトロな車体や独特な香り(?)乗り心地に時代を感じて楽しかったです。次回は新しい方の市内電車(ライトレール？)に乗るつもりです。</li>
+            
+            <li>トロッコ列車で紅葉や雪景色を見ることが出来て、沢山自然を感じる事ができました。</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">40代</div>
+        <div class="age-row-n">n = 142</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:39%; background:#237371;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">宿・ホテル滞在</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#237371;"></span></span>
+            <span class="theme-count">8件 / 5.6%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">立山連峰の眺望</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:88%; background:#237371;"></span></span>
+            <span class="theme-count">7件 / 4.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">黒部峡谷鉄道</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:62%; background:#237371;"></span></span>
+            <span class="theme-count">5件 / 3.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">氷見エリア</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:62%; background:#237371;"></span></span>
+            <span class="theme-count">5件 / 3.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">温泉（その他・全般）</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:50%; background:#237371;"></span></span>
+            <span class="theme-count">4件 / 2.8%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#237371;">
+          <div class="quotes-title" style="color:#237371;">声の抜粋</div>
+          <ul>
+            
+            <li>海王丸パークは雰囲気が良く、パークから見える立山連峰や日本海がとても綺麗だった。</li>
+            
+            <li>氷見の海がきれいだった 朝日がのぼってくる所を見て感動した</li>
+            
+            <li>みなさん観光客に親切にして下さいました。</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">50代</div>
+        <div class="age-row-n">n = 367</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:100%; background:#4d5dbf;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">黒部峡谷鉄道</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">31件 / 8.4%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">温泉（その他・全般）</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:77%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">24件 / 6.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">立山連峰の眺望</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:71%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">22件 / 6.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">雨晴海岸</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:64%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">20件 / 5.4%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿・ホテル滞在</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:42%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">13件 / 3.5%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#4d5dbf;">
+          <div class="quotes-title" style="color:#4d5dbf;">声の抜粋</div>
+          <ul>
+            
+            <li>新湊の運河や橋を歩いて回った、万葉線での景色</li>
+            
+            <li>宇奈月渓谷の紅葉 立山連峰 山あいの温泉</li>
+            
+            <li>今回はレンタカーを使わなかったが、バスや万葉線の本数が多く、移動がスムーズだったこと</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">60代</div>
+        <div class="age-row-n">n = 346</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:94%; background:#253394;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">黒部峡谷鉄道</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#253394;"></span></span>
+            <span class="theme-count">39件 / 11.3%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">温泉（その他・全般）</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:46%; background:#253394;"></span></span>
+            <span class="theme-count">18件 / 5.2%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">富山市ガラス美術館</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:34%; background:#253394;"></span></span>
+            <span class="theme-count">13件 / 3.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">雨晴海岸</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:31%; background:#253394;"></span></span>
+            <span class="theme-count">12件 / 3.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">立山連峰の眺望</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:31%; background:#253394;"></span></span>
+            <span class="theme-count">12件 / 3.5%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#253394;">
+          <div class="quotes-title" style="color:#253394;">声の抜粋</div>
+          <ul>
+            
+            <li>神社巡り〜雨がゆえにしっとりとお参りしたり仏閣を見ることができた</li>
+            
+            <li>晴天の下、宇奈月温泉での見られた紅葉、トロッコ列車の見学、観光案内所で当たったキャニオンルートの非売品クリアファイル</li>
+            
+            <li>藤子不二雄さんの市民ギャラリーや、街中のキャラクターで写真をたくさん取ることができて幸せでした。</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">70代以上</div>
+        <div class="age-row-n">n = 173</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:47%; background:#161e5c;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">温泉（その他・全般）</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#161e5c;"></span></span>
+            <span class="theme-count">13件 / 7.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">立山連峰の眺望</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:69%; background:#161e5c;"></span></span>
+            <span class="theme-count">9件 / 5.2%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">雨晴海岸</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:61%; background:#161e5c;"></span></span>
+            <span class="theme-count">8件 / 4.6%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">氷見エリア</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:53%; background:#161e5c;"></span></span>
+            <span class="theme-count">7件 / 4.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">五箇山</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:53%; background:#161e5c;"></span></span>
+            <span class="theme-count">7件 / 4.0%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#161e5c;">
+          <div class="quotes-title" style="color:#161e5c;">声の抜粋</div>
+          <ul>
+            
+            <li>旅館でゆっくり過ごせた。お風呂もあったかくてよかったか！</li>
+            
+            <li>宇奈月温泉の秋のイベント。ジャズコンサートなど。</li>
+            
+            <li>越中八尾の資料館、町並み、屋台の展示館はとても良かった。資料館の方がいろいろ教えてくださったので、とても充実した街巡りになった。</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    <h3 class="sub-title">② ポジティブな感動 ― 食</h3>
+    
+    
+    
+      
+        
+      
+    
+      
+        
+      
+    
+      
+        
+      
+    
+      
+        
+      
+    
+      
+    
+      
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">20代</div>
+        <div class="age-row-n">n = 57</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:16%; background:#7dd1cf;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">ブリ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#7dd1cf;"></span></span>
+            <span class="theme-count">7件 / 12.3%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">寿司</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:85%; background:#7dd1cf;"></span></span>
+            <span class="theme-count">6件 / 10.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">刺身・海鮮丼</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:72%; background:#7dd1cf;"></span></span>
+            <span class="theme-count">5件 / 8.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">シロエビ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:72%; background:#7dd1cf;"></span></span>
+            <span class="theme-count">5件 / 8.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿・ホテルの食事</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:43%; background:#7dd1cf;"></span></span>
+            <span class="theme-count">3件 / 5.3%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#7dd1cf;">
+          <div class="quotes-title" style="color:#7dd1cf;">声の抜粋</div>
+          <ul>
+            
+            <li>いけもりの宿の夕食のお刺身が美味しかったです。ぎんぎょでの氷見牛も美味しかったです。</li>
+            
+            <li>あじのなめろうとお宿で食べたすき焼きのお肉</li>
+            
+            <li>寿司、海鮮、特にホタルイカを生で食べられたのはよかった。</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">30代</div>
+        <div class="age-row-n">n = 102</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:28%; background:#41b4b1;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">寿司</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#41b4b1;"></span></span>
+            <span class="theme-count">16件 / 15.7%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">シロエビ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:75%; background:#41b4b1;"></span></span>
+            <span class="theme-count">12件 / 11.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">ブリ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:62%; background:#41b4b1;"></span></span>
+            <span class="theme-count">10件 / 9.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">刺身・海鮮丼</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:31%; background:#41b4b1;"></span></span>
+            <span class="theme-count">5件 / 4.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">その他の魚介（マグロ・イカ・エビ・タイ等）</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:25%; background:#41b4b1;"></span></span>
+            <span class="theme-count">4件 / 3.9%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#41b4b1;">
+          <div class="quotes-title" style="color:#41b4b1;">声の抜粋</div>
+          <ul>
+            
+            <li>氷見うどんのお出汁ととろろ巻いてあるおにぎり</li>
+            
+            <li>鰤しゃぶが美味しかったです！これぞ富山という味でした！</li>
+            
+            <li>やはり富山の回転寿司はレベルが高いです。いつもお腹いっぱい食べます。今回はすし玉でいただきました。</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">40代</div>
+        <div class="age-row-n">n = 142</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:39%; background:#237371;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">寿司</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#237371;"></span></span>
+            <span class="theme-count">23件 / 16.2%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">刺身・海鮮丼</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:70%; background:#237371;"></span></span>
+            <span class="theme-count">16件 / 11.3%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">シロエビ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:65%; background:#237371;"></span></span>
+            <span class="theme-count">15件 / 10.6%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">ブリ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:52%; background:#237371;"></span></span>
+            <span class="theme-count">12件 / 8.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">カニ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:30%; background:#237371;"></span></span>
+            <span class="theme-count">7件 / 4.9%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#237371;">
+          <div class="quotes-title" style="color:#237371;">声の抜粋</div>
+          <ul>
+            
+            <li>地元の煮物やみそ汁。お魚はもちろん美味しいのですが、水が美味しいからか、お味噌や煮物がどれもとても美味しかったです。</li>
+            
+            <li>とやま鮨が大変おいしかった。ベルカントというイタリア料理も美味しかった。</li>
+            
+            <li>なんといってもお寿司が美味しすぎました！北海道よりも美味しいと感じた！感動するレベルでした！2店舗行きましたが正直毎日お寿司食べたいと思った程。お値段が高いのが痛手でしたが、またお寿司食べに絶対行きます！！</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">50代</div>
+        <div class="age-row-n">n = 367</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:100%; background:#4d5dbf;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">寿司</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">52件 / 14.2%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">刺身・海鮮丼</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:87%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">45件 / 12.3%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">シロエビ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:82%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">43件 / 11.7%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">カニ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:48%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">25件 / 6.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">ブリ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:40%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">21件 / 5.7%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#4d5dbf;">
+          <div class="quotes-title" style="color:#4d5dbf;">声の抜粋</div>
+          <ul>
+            
+            <li>お寿司、特に白エビの唐揚げ、のどぐろのあぶり</li>
+            
+            <li>やっぱり海鮮です。新鮮で感動しました。白エビは時期ではなかったので食べられなかったのですが、バイ貝もいい味付けで幸せでした。お寿司やお刺身を持って帰りたいくらいでした。</li>
+            
+            <li>お刺身。氷見うどん。蟹あんかけ茶碗蒸し。</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">60代</div>
+        <div class="age-row-n">n = 346</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:94%; background:#253394;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">刺身・海鮮丼</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#253394;"></span></span>
+            <span class="theme-count">63件 / 18.2%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">寿司</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:75%; background:#253394;"></span></span>
+            <span class="theme-count">47件 / 13.6%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">シロエビ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:66%; background:#253394;"></span></span>
+            <span class="theme-count">42件 / 12.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">カニ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:52%; background:#253394;"></span></span>
+            <span class="theme-count">33件 / 9.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">ブリ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:38%; background:#253394;"></span></span>
+            <span class="theme-count">24件 / 6.9%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#253394;">
+          <div class="quotes-title" style="color:#253394;">声の抜粋</div>
+          <ul>
+            
+            <li>射水の清寿司さんの握り寿司とベニズワイガニ</li>
+            
+            <li>ブリの刺身、バイ貝や各種魚のカマの煮付け</li>
+            
+            <li>白エビ 駅で食べるよりもはるかに新鮮で安い</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">70代以上</div>
+        <div class="age-row-n">n = 173</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:47%; background:#161e5c;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">刺身・海鮮丼</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#161e5c;"></span></span>
+            <span class="theme-count">30件 / 17.3%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">寿司</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:84%; background:#161e5c;"></span></span>
+            <span class="theme-count">25件 / 14.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">カニ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:53%; background:#161e5c;"></span></span>
+            <span class="theme-count">16件 / 9.2%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿・ホテルの食事</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:50%; background:#161e5c;"></span></span>
+            <span class="theme-count">15件 / 8.7%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">シロエビ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:47%; background:#161e5c;"></span></span>
+            <span class="theme-count">14件 / 8.1%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#161e5c;">
+          <div class="quotes-title" style="color:#161e5c;">声の抜粋</div>
+          <ul>
+            
+            <li>朝の牛肉蒸し物と海鮮丼、カニ汁、あら汁。</li>
+            
+            <li>お寿司と砺波の大門素麺の農家レストランが素晴らしかったです</li>
+            
+            <li>宿泊先や寿司屋で味わった白エビ ブリ 紅ズワイガニ バイ貝 昆布締め等の海鮮 氷見牛 氷見うどん他</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    <h3 class="sub-title">③ 課題・改善要望</h3>
+    
+    
+    
+      
+        
+      
+    
+      
+        
+      
+    
+      
+        
+      
+    
+      
+        
+      
+    
+      
+    
+      
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">20代</div>
+        <div class="age-row-n">n = 57</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:16%; background:#7dd1cf;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">公共交通の本数・接続</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#7dd1cf;"></span></span>
+            <span class="theme-count">5件 / 8.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">天候・服装</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:80%; background:#7dd1cf;"></span></span>
+            <span class="theme-count">4件 / 7.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">道路状況</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:80%; background:#7dd1cf;"></span></span>
+            <span class="theme-count">4件 / 7.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">寒さ・雪</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:60%; background:#7dd1cf;"></span></span>
+            <span class="theme-count">3件 / 5.3%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">駐車場</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:40%; background:#7dd1cf;"></span></span>
+            <span class="theme-count">2件 / 3.5%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#7dd1cf;">
+          <div class="quotes-title" style="color:#7dd1cf;">声の抜粋</div>
+          <ul>
+            
+            <li>天気悪かったので立山の景色見れなかったり星空見れなかったのが惜しかった</li>
+            
+            <li>電車、バスの本数が少ない、店が閉まるのが早い、現金しか使えないところが多い</li>
+            
+            <li>宇奈月温泉までの電車がボロかった、特急なら綺麗にして欲しい</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">30代</div>
+        <div class="age-row-n">n = 102</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:28%; background:#41b4b1;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">公共交通の本数・接続</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#41b4b1;"></span></span>
+            <span class="theme-count">11件 / 10.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">天候・服装</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:45%; background:#41b4b1;"></span></span>
+            <span class="theme-count">5件 / 4.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">営業時間・定休日</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:36%; background:#41b4b1;"></span></span>
+            <span class="theme-count">4件 / 3.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">観光案内・情報不足</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:36%; background:#41b4b1;"></span></span>
+            <span class="theme-count">4件 / 3.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿泊施設</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:27%; background:#41b4b1;"></span></span>
+            <span class="theme-count">3件 / 2.9%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#41b4b1;">
+          <div class="quotes-title" style="color:#41b4b1;">声の抜粋</div>
+          <ul>
+            
+            <li>強いて言うなら、JRの本数を少し増やしてほしいです。魚津行きを増やしてくださると嬉しいです。</li>
+            
+            <li>雨晴海岸に行った時に、混雑状況を知らなかったので駐車場が空くまでぐるぐる回ったことぐらいでした。</li>
+            
+            <li>思ったよりも雪がすごく、急遽電車で行くことにしました。</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">40代</div>
+        <div class="age-row-n">n = 142</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:39%; background:#237371;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">天候・服装</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#237371;"></span></span>
+            <span class="theme-count">7件 / 4.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">混雑・渋滞・行列</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#237371;"></span></span>
+            <span class="theme-count">7件 / 4.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">道路状況</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:71%; background:#237371;"></span></span>
+            <span class="theme-count">5件 / 3.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">公共交通の本数・接続</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:57%; background:#237371;"></span></span>
+            <span class="theme-count">4件 / 2.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">案内表示・標識</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:57%; background:#237371;"></span></span>
+            <span class="theme-count">4件 / 2.8%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#237371;">
+          <div class="quotes-title" style="color:#237371;">声の抜粋</div>
+          <ul>
+            
+            <li>1泊2日の旅行だと、行ける範囲が限られる事</li>
+            
+            <li>高岡市をレンタサイクルした際に、歩道や道路がデコボコ過ぎて、お尻と腰を痛めた</li>
+            
+            <li>車で移動しましたが、道が混んでいて県内でも移動に時間がかかる</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">50代</div>
+        <div class="age-row-n">n = 367</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:100%; background:#4d5dbf;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">宿泊施設</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">21件 / 5.7%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">公共交通の本数・接続</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:81%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">17件 / 4.6%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">天候・服装</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:67%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">14件 / 3.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">道路状況</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:53%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">11件 / 3.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">駐車場</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:47%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">10件 / 2.7%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#4d5dbf;">
+          <div class="quotes-title" style="color:#4d5dbf;">声の抜粋</div>
+          <ul>
+            
+            <li>内川で天候が悪かったので、休憩するところがなかなか見つからなかった</li>
+            
+            <li>富山ガラスの作家さんの作品を買う場所が見つからなかった。</li>
+            
+            <li>車なしなので、バスの本数がもう少しあればいいと思いました</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">60代</div>
+        <div class="age-row-n">n = 346</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:94%; background:#253394;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">宿泊施設</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#253394;"></span></span>
+            <span class="theme-count">13件 / 3.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">混雑・渋滞・行列</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#253394;"></span></span>
+            <span class="theme-count">13件 / 3.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">道路状況</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:92%; background:#253394;"></span></span>
+            <span class="theme-count">12件 / 3.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">天候・服装</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:84%; background:#253394;"></span></span>
+            <span class="theme-count">11件 / 3.2%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">公共交通の本数・接続</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:76%; background:#253394;"></span></span>
+            <span class="theme-count">10件 / 2.9%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#253394;">
+          <div class="quotes-title" style="color:#253394;">声の抜粋</div>
+          <ul>
+            
+            <li>幹線道路以外の道路が狭い。接道が不自然で運転しにくい。朝晩の渋滞が予想外だった。総曲輪周辺で完全禁煙の店が少なく困った。</li>
+            
+            <li>業者が集まった道の駅などで、店舗の開店時間がバラバラであったこと。</li>
+            
+            <li>小矢部アウトレットの目印の青と白のステキな観覧車が無くなったことが残念でした。</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">70代以上</div>
+        <div class="age-row-n">n = 173</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:47%; background:#161e5c;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">公共交通の本数・接続</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#161e5c;"></span></span>
+            <span class="theme-count">7件 / 4.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">駐車場</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:72%; background:#161e5c;"></span></span>
+            <span class="theme-count">5件 / 2.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿泊施設</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:57%; background:#161e5c;"></span></span>
+            <span class="theme-count">4件 / 2.3%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">案内表示・標識</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:57%; background:#161e5c;"></span></span>
+            <span class="theme-count">4件 / 2.3%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">天候・服装</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:42%; background:#161e5c;"></span></span>
+            <span class="theme-count">3件 / 1.7%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#161e5c;">
+          <div class="quotes-title" style="color:#161e5c;">声の抜粋</div>
+          <ul>
+            
+            <li>ナビを使用していたが道路標識がわかりにくい所があった。</li>
+            
+            <li>バスの最終が早すぎ、9時で1便とは、こんなものか？タクシーも駅にしかいないし、速攻で帰ってゆくので、止まらない。</li>
+            
+            <li>松川の遊覧船に乗るつもりだったが、運航されてなかったのがとても残念だった。きっときと市場で昼食を取ろうと思ったら休みだった。道の駅に定休日があるのは残念だった。</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+  </section>
+
+  <section id="chap6">
+    <div class="section-label">CHAPTER 06</div>
+    <h2 class="section-title">同行者で見る感動と課題</h2>
+    <p class="section-lede">同行者は夫婦・カップルが489⁠件で最多であり、大人の家族242⁠件、友人・知人148⁠件、ひとり146⁠件、子連れ家族99⁠件が続く。ひとり旅では二次交通を挙げる比率が他の区分より高く、この傾向は他の月でも見られる。</p>
+
+    
+    
+    
+
+    
+
+    
+    <h3 class="sub-title">① ポジティブな感動 ― 観光・体験</h3>
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">夫婦・カップル</div>
+        <div class="age-row-n">n = 489</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:100%; background:#161e5c;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">黒部峡谷鉄道</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#161e5c;"></span></span>
+            <span class="theme-count">48件 / 9.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">温泉（その他・全般）</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:66%; background:#161e5c;"></span></span>
+            <span class="theme-count">32件 / 6.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">雨晴海岸</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:60%; background:#161e5c;"></span></span>
+            <span class="theme-count">29件 / 5.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">立山連峰の眺望</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:46%; background:#161e5c;"></span></span>
+            <span class="theme-count">22件 / 4.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿・ホテル滞在</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:38%; background:#161e5c;"></span></span>
+            <span class="theme-count">18件 / 3.7%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#161e5c;">
+          <div class="quotes-title" style="color:#161e5c;">声の抜粋</div>
+          <ul>
+            
+            <li>富山から滑川に向かう道、山脈に向かってドライブは最高</li>
+            
+            <li>ゴルフ場が整備されており、紅葉もありしぜんの美しさに触れることができました。</li>
+            
+            <li>富山県の方々はとても優しくしてくださいました</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">ひとり</div>
+        <div class="age-row-n">n = 146</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:30%; background:#253394;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">黒部峡谷鉄道</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#253394;"></span></span>
+            <span class="theme-count">11件 / 7.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">立山連峰の眺望</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:64%; background:#253394;"></span></span>
+            <span class="theme-count">7件 / 4.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">温泉（その他・全般）</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:55%; background:#253394;"></span></span>
+            <span class="theme-count">6件 / 4.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">雨晴海岸</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:45%; background:#253394;"></span></span>
+            <span class="theme-count">5件 / 3.4%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">氷見エリア</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:36%; background:#253394;"></span></span>
+            <span class="theme-count">4件 / 2.7%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#253394;">
+          <div class="quotes-title" style="color:#253394;">声の抜粋</div>
+          <ul>
+            
+            <li>ガラス美術館の展示作品、とても印象に残った作品がありました。</li>
+            
+            <li>民宿の近くの海岸からの雪化粧した立山連峰の眺め．</li>
+            
+            <li>新湊の運河や橋を歩いて回った、万葉線での景色</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">大人の家族</div>
+        <div class="age-row-n">n = 242</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:49%; background:#4d5dbf;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">黒部峡谷鉄道</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">18件 / 7.4%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">立山連峰の眺望</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:55%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">10件 / 4.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">温泉（その他・全般）</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:50%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">9件 / 3.7%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">富山市ガラス美術館</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:50%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">9件 / 3.7%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">五箇山</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:50%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">9件 / 3.7%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#4d5dbf;">
+          <div class="quotes-title" style="color:#4d5dbf;">声の抜粋</div>
+          <ul>
+            
+            <li>宇奈月温泉の秋のイベント。ジャズコンサートなど。</li>
+            
+            <li>黒部峡谷鉄道トロッコに乗って紅葉を見たこと。祖母が行ってみたいと言っていて年齢的にも旅行に出かけられるのが最後かなと思っていて連れてきてあげたのですが旅館もトロッコもとても楽しんでくれて連れてきてあげて良かったと思いました。</li>
+            
+            <li>岩瀬の街並み、トロッコ列車からの眺望が素敵でした</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">友人・知人</div>
+        <div class="age-row-n">n = 148</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:30%; background:#237371;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">黒部峡谷鉄道</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#237371;"></span></span>
+            <span class="theme-count">11件 / 7.4%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">温泉（その他・全般）</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:82%; background:#237371;"></span></span>
+            <span class="theme-count">9件 / 6.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">雨晴海岸</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:73%; background:#237371;"></span></span>
+            <span class="theme-count">8件 / 5.4%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">立山連峰の眺望</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:73%; background:#237371;"></span></span>
+            <span class="theme-count">8件 / 5.4%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿・ホテル滞在</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:73%; background:#237371;"></span></span>
+            <span class="theme-count">8件 / 5.4%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#237371;">
+          <div class="quotes-title" style="color:#237371;">声の抜粋</div>
+          <ul>
+            
+            <li>富山市のガラスミュージアム。入って直ぐの森林を作っていくカラクリ、建物内部の木がいっぱいの質感、あの環境にある図書館。ガラスミュージアムで行われていた小学生の課外授業の内容（チラッと聞いただけだけど）。羨ましかった。</li>
+            
+            <li>海王丸パークより乗った観光船が内川辺りも見られて良かった</li>
+            
+            <li>曇り予報または、雨予報だったのに、晴れ間が見え、立山連峰が見えたことです</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">子連れ家族</div>
+        <div class="age-row-n">n = 99</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:20%; background:#41b4b1;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">温泉（その他・全般）</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#41b4b1;"></span></span>
+            <span class="theme-count">4件 / 4.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">黒部峡谷鉄道</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:75%; background:#41b4b1;"></span></span>
+            <span class="theme-count">3件 / 3.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">雨晴海岸</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:75%; background:#41b4b1;"></span></span>
+            <span class="theme-count">3件 / 3.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿・ホテル滞在</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:75%; background:#41b4b1;"></span></span>
+            <span class="theme-count">3件 / 3.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宇奈月温泉</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:75%; background:#41b4b1;"></span></span>
+            <span class="theme-count">3件 / 3.0%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#41b4b1;">
+          <div class="quotes-title" style="color:#41b4b1;">声の抜粋</div>
+          <ul>
+            
+            <li>雨晴海岸です。富山ならではの美しい海岸風景を家族で眺められたことが、今回の旅行で特に心に残っています。鉄道が大好きな2歳の息子と氷見線を利用して訪れることができ、移動時間も含めて素敵な旅の思い出になりました。息子の成長に合わせて再び訪れ、季節ごとに異なる風景を家族写真に残していきたいです。</li>
+            
+            <li>ほたるいかミュージアム、ミラージュランド、魚津水族館で楽しめました</li>
+            
+            <li>富山城。夜明け前に行きました。夜空が澄んでオリオン座まで綺麗に映りました(iPhoneのカメラで)</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    <h3 class="sub-title">② ポジティブな感動 ― 食</h3>
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">夫婦・カップル</div>
+        <div class="age-row-n">n = 489</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:100%; background:#161e5c;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">寿司</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#161e5c;"></span></span>
+            <span class="theme-count">72件 / 14.7%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">刺身・海鮮丼</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:95%; background:#161e5c;"></span></span>
+            <span class="theme-count">68件 / 13.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">シロエビ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:75%; background:#161e5c;"></span></span>
+            <span class="theme-count">54件 / 11.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">ブリ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:57%; background:#161e5c;"></span></span>
+            <span class="theme-count">41件 / 8.4%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">カニ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:49%; background:#161e5c;"></span></span>
+            <span class="theme-count">35件 / 7.2%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#161e5c;">
+          <div class="quotes-title" style="color:#161e5c;">声の抜粋</div>
+          <ul>
+            
+            <li>宿の朝食は悪くなかったです。バイキングで、茶そばに、キノコ汁をかけたのですが、これがなかなかでした。</li>
+            
+            <li>カニと寿司屋さんの食事です昆布のおにぎり</li>
+            
+            <li>日本酒、海鮮、マラソン大会での地元名産の給食</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">ひとり</div>
+        <div class="age-row-n">n = 146</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:30%; background:#253394;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">寿司</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#253394;"></span></span>
+            <span class="theme-count">23件 / 15.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">シロエビ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:70%; background:#253394;"></span></span>
+            <span class="theme-count">16件 / 11.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">刺身・海鮮丼</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:65%; background:#253394;"></span></span>
+            <span class="theme-count">15件 / 10.3%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">ブリ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:47%; background:#253394;"></span></span>
+            <span class="theme-count">11件 / 7.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">カニ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:30%; background:#253394;"></span></span>
+            <span class="theme-count">7件 / 4.8%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#253394;">
+          <div class="quotes-title" style="color:#253394;">声の抜粋</div>
+          <ul>
+            
+            <li>番屋のお寿司(富山海産物の盛り合わせみたいなセット)</li>
+            
+            <li>前回も立ち寄った、とやマルシェ魚どん亭の海鮮丼です。</li>
+            
+            <li>氷見うどんのお出汁ととろろ巻いてあるおにぎり</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">大人の家族</div>
+        <div class="age-row-n">n = 242</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:49%; background:#4d5dbf;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">シロエビ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">39件 / 16.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">寿司</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:80%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">31件 / 12.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">刺身・海鮮丼</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:75%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">29件 / 12.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">カニ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:70%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">27件 / 11.2%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">ブリ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:46%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">18件 / 7.4%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#4d5dbf;">
+          <div class="quotes-title" style="color:#4d5dbf;">声の抜粋</div>
+          <ul>
+            
+            <li>射水の清寿司さんの握り寿司とベニズワイガニ</li>
+            
+            <li>水がおいしかった(ホテルでもどのお店でも)！魚貝類はどこで食べてもなにをたべてもとてもおいしかった！</li>
+            
+            <li>お寿司と砺波の大門素麺の農家レストランが素晴らしかったです</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">友人・知人</div>
+        <div class="age-row-n">n = 148</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:30%; background:#237371;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">刺身・海鮮丼</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#237371;"></span></span>
+            <span class="theme-count">29件 / 19.6%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">寿司</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:72%; background:#237371;"></span></span>
+            <span class="theme-count">21件 / 14.2%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">カニ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:38%; background:#237371;"></span></span>
+            <span class="theme-count">11件 / 7.4%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">シロエビ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:35%; background:#237371;"></span></span>
+            <span class="theme-count">10件 / 6.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿・ホテルの食事</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:28%; background:#237371;"></span></span>
+            <span class="theme-count">8件 / 5.4%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#237371;">
+          <div class="quotes-title" style="color:#237371;">声の抜粋</div>
+          <ul>
+            
+            <li>いけもりの宿の夕食のお刺身が美味しかったです。ぎんぎょでの氷見牛も美味しかったです。</li>
+            
+            <li>滑川の祭ばやしという回転すしは、とても待ちましたが、待った甲斐あり！！で、感動しました</li>
+            
+            <li>朝の牛肉蒸し物と海鮮丼、カニ汁、あら汁。</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">子連れ家族</div>
+        <div class="age-row-n">n = 99</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:20%; background:#41b4b1;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">寿司</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#41b4b1;"></span></span>
+            <span class="theme-count">19件 / 19.2%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">シロエビ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:53%; background:#41b4b1;"></span></span>
+            <span class="theme-count">10件 / 10.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">刺身・海鮮丼</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:47%; background:#41b4b1;"></span></span>
+            <span class="theme-count">9件 / 9.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">ブリ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:37%; background:#41b4b1;"></span></span>
+            <span class="theme-count">7件 / 7.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">その他の魚介（マグロ・イカ・エビ・タイ等）</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:27%; background:#41b4b1;"></span></span>
+            <span class="theme-count">5件 / 5.1%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#41b4b1;">
+          <div class="quotes-title" style="color:#41b4b1;">声の抜粋</div>
+          <ul>
+            
+            <li>鰤しゃぶが美味しかったです！これぞ富山という味でした！</li>
+            
+            <li>お寿司(回転寿司)と一階レストランの地元グルメが食べれたのがよかったです</li>
+            
+            <li>とやま鮨が大変おいしかった。ベルカントというイタリア料理も美味しかった。</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    <h3 class="sub-title">③ 課題・改善要望</h3>
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">夫婦・カップル</div>
+        <div class="age-row-n">n = 489</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:100%; background:#161e5c;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">宿泊施設</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#161e5c;"></span></span>
+            <span class="theme-count">20件 / 4.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">天候・服装</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:95%; background:#161e5c;"></span></span>
+            <span class="theme-count">19件 / 3.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">道路状況</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:95%; background:#161e5c;"></span></span>
+            <span class="theme-count">19件 / 3.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">公共交通の本数・接続</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:90%; background:#161e5c;"></span></span>
+            <span class="theme-count">18件 / 3.7%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">駐車場</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:80%; background:#161e5c;"></span></span>
+            <span class="theme-count">16件 / 3.3%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#161e5c;">
+          <div class="quotes-title" style="color:#161e5c;">声の抜粋</div>
+          <ul>
+            
+            <li>バスでnimocaが使えると良かったものの、カード決済対応だったので、たいして困ることはなかった。</li>
+            
+            <li>舗装されている道とそうでない道の差がすごい</li>
+            
+            <li>リサーチ不足ではありましたが、思いの外寒かった。</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">ひとり</div>
+        <div class="age-row-n">n = 146</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:30%; background:#253394;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">公共交通の本数・接続</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#253394;"></span></span>
+            <span class="theme-count">13件 / 8.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">交通の便（全般）</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:54%; background:#253394;"></span></span>
+            <span class="theme-count">7件 / 4.8%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">天候・服装</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:46%; background:#253394;"></span></span>
+            <span class="theme-count">6件 / 4.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">案内表示・標識</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:38%; background:#253394;"></span></span>
+            <span class="theme-count">5件 / 3.4%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿泊施設</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:30%; background:#253394;"></span></span>
+            <span class="theme-count">4件 / 2.7%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#253394;">
+          <div class="quotes-title" style="color:#253394;">声の抜粋</div>
+          <ul>
+            
+            <li>リーズナブルな宿が取れず、車中泊となった。</li>
+            
+            <li>暴風雨の日程だったので、路面電車が遅れたこと。</li>
+            
+            <li>お土産屋さんの数や内容をもっと充実させていただければ</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">大人の家族</div>
+        <div class="age-row-n">n = 242</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:49%; background:#4d5dbf;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">公共交通の本数・接続</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">12件 / 5.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">天候・服装</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:74%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">9件 / 3.7%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿泊施設</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:58%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">7件 / 2.9%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">道路状況</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:50%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">6件 / 2.5%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">混雑・渋滞・行列</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:50%; background:#4d5dbf;"></span></span>
+            <span class="theme-count">6件 / 2.5%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#4d5dbf;">
+          <div class="quotes-title" style="color:#4d5dbf;">声の抜粋</div>
+          <ul>
+            
+            <li>市電の一日券を買うのに売り場に行ったら，はバスも乗れる券を紹介された、目的地を伝えると、それなら市電だけでいいですねと言われたが、環水公園はバスがあった方が良かった、90になる父を15000歩も歩かせてしまった。</li>
+            
+            <li>富山空港付近のレンタカー店は閉店時間が早く、最終便では利用出来ない店が多く不便を感じる</li>
+            
+            <li>電車の本数が少なく、自分のせいですが、乗り間違えたため、1時間近く待つことになりそうだったので、タクシーを使いました。路面電車が走っていない地域は移動が不便でした。</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">友人・知人</div>
+        <div class="age-row-n">n = 148</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:30%; background:#237371;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">宿泊施設</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#237371;"></span></span>
+            <span class="theme-count">7件 / 4.7%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">公共交通の本数・接続</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:87%; background:#237371;"></span></span>
+            <span class="theme-count">6件 / 4.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">駐車場</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:72%; background:#237371;"></span></span>
+            <span class="theme-count">5件 / 3.4%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">案内表示・標識</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:57%; background:#237371;"></span></span>
+            <span class="theme-count">4件 / 2.7%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">公共交通の乗り方・路線の分かりにくさ</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:57%; background:#237371;"></span></span>
+            <span class="theme-count">4件 / 2.7%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#237371;">
+          <div class="quotes-title" style="color:#237371;">声の抜粋</div>
+          <ul>
+            
+            <li>宿泊先の駐車場の入り口が狭くて自前の車のバンパーに縁石が当たってしまってバンパーのクリップが破損した事</li>
+            
+            <li>宿の大浴場が23時までで、ゆっくりできなかった</li>
+            
+            <li>あいの風の電車を乗り過ごし、本数が少ないので折り返しに時間がかかった。自動ドアに慣れてる為、手動ドアに戸惑った</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    <div class="age-row">
+      <div class="age-row-label">
+        <div class="age-row-title">子連れ家族</div>
+        <div class="age-row-n">n = 99</div>
+        <div class="age-row-bar"><div class="age-row-bar-fill" style="width:20%; background:#41b4b1;"></div></div>
+      </div>
+      <div>
+        <ul class="theme-list">
+          
+          <li>
+            <span class="theme-name">公共交通の本数・接続</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#41b4b1;"></span></span>
+            <span class="theme-count">5件 / 5.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">宿泊施設</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#41b4b1;"></span></span>
+            <span class="theme-count">5件 / 5.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">天候・服装</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:100%; background:#41b4b1;"></span></span>
+            <span class="theme-count">5件 / 5.1%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">道路状況</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:78%; background:#41b4b1;"></span></span>
+            <span class="theme-count">4件 / 4.0%</span>
+          </li>
+          
+          <li>
+            <span class="theme-name">観光案内・情報不足</span>
+            <span class="theme-bar"><span class="theme-bar-fill" style="width:78%; background:#41b4b1;"></span></span>
+            <span class="theme-count">4件 / 4.0%</span>
+          </li>
+          
+        </ul>
+      </div>
+      <div>
+        <div class="quotes" style="border-left-color:#41b4b1;">
+          <div class="quotes-title" style="color:#41b4b1;">声の抜粋</div>
+          <ul>
+            
+            <li>宿のお風呂がユニットバスだったため、少し離れた温泉に行った。</li>
+            
+            <li>思ったよりも雪がすごく、急遽電車で行くことにしました。</li>
+            
+            <li>氷見ペイを使えばお得だったのに、それを知らなかったこと。悲しい。いけもりでサウナを使いたかったのに、大雨の影響で山が土砂崩れする可能性を考えて使えなくなっていたこと。</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+  </section>
+
+</div>
+
+<section id="chap7" class="action-section">
+  <div class="container">
+    <div class="section-label">CHAPTER 07</div>
+    <h2 class="section-title">アクション提案</h2>
+    <p class="section-lede">本月の集計から6つの施策を提案する。ブリとカニ、黒部峡谷鉄道への言及が伸びた一方、天候や寒さ・雪に関する指摘が増えたことから、冬の食の案内と冬の移動の案内を重点とした。</p>
+
+    <div class="action-cards">
+      
+      <div class="action-card">
+        <div class="action-num">PROPOSAL 01</div>
+        <div class="action-title">冬の味覚を食べられる店と<br>営業日の情報発信</div>
+        <div class="action-body">食の小分類ではブリが<strong>87⁠件</strong>、カニが<strong>86⁠件</strong>と、いずれも比率が4⁠月以降で最も高い。一方で「日曜日、海鮮系のお店がほとんどお休みでした」「カニが美味しくてお土産に買って帰ろうと思ったが、日曜日でどこも開いていなかった。」との記述がある。ブリ・カニを食べられる店と土産を買える店について、定休日・営業時間・予約の要否をまとめて発信することを提案する。</div>
+        <div class="action-target"><strong>主要ターゲット</strong>冬の食を目的に訪れる県外の旅行者</div>
+      </div>
+      
+      <div class="action-card">
+        <div class="action-num">PROPOSAL 02</div>
+        <div class="action-title">冬の天候に備える<br>移動情報の発信</div>
+        <div class="action-body">天候・服装は<strong>44⁠件</strong>、寒さ・雪は<strong>13⁠件</strong>で、いずれも比率が4⁠月以降で最も高い。「雪予報で急遽車から電車に変えた」「リサーチ不足ではありましたが、思いの外寒かった。」「雨の日の観光案内がなかった」等の記述がある。道路の積雪状況、車から公共交通に切り替える場合の経路、服装の目安、雨や雪の日に過ごせる施設を、出発前に確認できる形でまとめて発信することを提案する。</div>
+        <div class="action-target"><strong>主要ターゲット</strong>冬季に車で訪れる県外の来訪者</div>
+      </div>
+      
+      <div class="action-card">
+        <div class="action-num">PROPOSAL 03</div>
+        <div class="action-title">二次交通の改善と<br>時刻・最終便の事前案内</div>
+        <div class="action-body">公共交通の本数・接続は<strong>54⁠件</strong>で小分類の最多であり、ひとり旅では二次交通を挙げる比率が他の区分より高い。「路線バス、電車の本数が少ない」「バスの最終が早すぎ、9⁠時で1便とは、こんなものか？」等を踏まえ、増便・接続の改善の検討に加え、駅から主要観光地への時刻・最終便と、タクシーの呼び方を事前に確認できるよう発信することを提案する。</div>
+        <div class="action-target"><strong>主要ターゲット</strong>公共交通で訪れるひとり旅・県外の来訪者</div>
+      </div>
+      
+      <div class="action-card">
+        <div class="action-num">PROPOSAL 04</div>
+        <div class="action-title">黒部峡谷鉄道の来季に向けた<br>予約と待ち時間の案内</div>
+        <div class="action-body">黒部峡谷鉄道は<strong>93⁠件</strong>で観光の小分類の首位となった。一方で「トロッコ列車が予約でいっぱい、本数が少ないのが残念…」「トロッコで黒薙駅まで行きましたが、帰りの時間まで座って時間を過ごす場所がなかった。」との記述がある。来季の紅葉の時期に向け、予約の開始日と混み合う時間帯、途中駅で過ごせる場所と防寒の目安を早めに案内することを提案する。</div>
+        <div class="action-target"><strong>主要ターゲット</strong>紅葉の時期に宇奈月・黒部峡谷を訪れる来訪者</div>
+      </div>
+      
+      <div class="action-card">
+        <div class="action-num">PROPOSAL 05</div>
+        <div class="action-title">宿泊施設の寒さ対策と<br>虫対策の共有</div>
+        <div class="action-body">宿泊施設に関する指摘は<strong>45⁠件</strong>で、比率は4⁠月以降で最も高い。「温泉の浴室が寒かった」「旅館にカメムシが多かったところ」等の記述がある。浴室・脱衣所の寒さへの備えと、秋のカメムシの侵入を抑える工夫を、宿泊施設の間で共有することを提案する。</div>
+        <div class="action-target"><strong>主要ターゲット</strong>秋から冬にかけて宿泊する来訪者</div>
+      </div>
+      
+      <div class="action-card">
+        <div class="action-num">PROPOSAL 06</div>
+        <div class="action-title">温泉と冬の味覚を組み合わせた<br>1⁠泊プランの発信</div>
+        <div class="action-body">温泉は大分類で<strong>91⁠件</strong>と比率が4⁠月以降で最も高く、70⁠代以上と富山県内の居住者の比率も最も高い。宿泊は1⁠泊が61.9⁠%を占める。ブリ・カニの時期に合わせ、温泉と食を組み合わせた1⁠泊の滞在プランを、県内と近県の中高年層に向けて発信することを提案する。</div>
+        <div class="action-target"><strong>主要ターゲット</strong>60⁠代以上の夫婦・大人の家族（県内・近県）</div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<footer class="report-footer">
+  <div class="footer-mark">― 富 山 ―</div>
+  <div>富山県観光ウェブアンケート 令和8年11月分 月次レポート</div>
+  <div style="margin-top: 8px; opacity: 0.7;">本レポートは令和8年11月のアンケート回答1,194件に基づき作成されました。<br>調査主体：公益社団法人とやま観光推進機構</div>
+</footer>
+
+<script>
+Chart.defaults.font.family = "'Noto Sans JP', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#2c3e50';
+Chart.defaults.plugins.legend.labels.boxWidth = 12;
+Chart.defaults.plugins.legend.labels.padding = 14;
+
+const colors = {
+  ink: '#0d1b2a', primary: '#253394', primaryDeep: '#161e5c',
+  primarySoft: '#4d5dbf', teal: '#41b4b1', tealDeep: '#237371',
+  tealSoft: '#7dd1cf', tealMist: '#c0ebec', gold: '#b08840',
+  warn: '#c0563c', rule: '#c9d6db'
+};
+const palette = [colors.primary, colors.teal, colors.primarySoft, colors.tealSoft,
+                 colors.gold, colors.primaryDeep, colors.tealDeep, colors.tealMist, '#8a9fa8'];
+
+// === ここからデータ部はテンプレート差し込み ===
+const REGION_DATA = {"labels": ["\u5bcc\u5c71\u770c\u5185", "\u5317\u9678\uff08\u77f3\u5ddd\u30fb\u798f\u4e95\u30fb\u65b0\u6f5f\uff09", "\u95a2\u6771", "\u4e2d\u90e8", "\u8fd1\u757f", "\u5317\u6d77\u9053\u30fb\u6771\u5317", "\u4e2d\u56fd", "\u56db\u56fd", "\u4e5d\u5dde\u30fb\u6c96\u7e04"], "values": [232, 134, 329, 226, 183, 44, 16, 12, 18]};
+const GENDER_DATA = {"labels": ["\u5973\u6027", "\u7537\u6027", "\u7121\u56de\u7b54\u30fb\u305d\u306e\u4ed6"], "values": [689, 490, 15]};
+const AGE_DATA = {"labels": ["10\u4ee3\u4ee5\u4e0b", "20\u4ee3", "30\u4ee3", "40\u4ee3", "50\u4ee3", "60\u4ee3", "70\u4ee3\u4ee5\u4e0a"], "values": [7, 57, 102, 142, 367, 346, 173]};
+const COMPANION_DATA = {"labels": ["\u592b\u5a66\u30fb\u30ab\u30c3\u30d7\u30eb", "\u3072\u3068\u308a", "\u5927\u4eba\u306e\u5bb6\u65cf", "\u53cb\u4eba\u30fb\u77e5\u4eba", "\u5b50\u9023\u308c\u5bb6\u65cf", "\u56e3\u4f53\u30fb\u8077\u5834", "\u305d\u306e\u4ed6"], "values": [489, 146, 242, 148, 99, 45, 25]};
+const STAY_DATA = {"labels": ["1\u6cca", "2\u6cca", "3\u6cca", "4\u6cca\u4ee5\u4e0a", "\u5bbf\u6cca\u3057\u306a\u3044"], "values": [661, 275, 67, 39, 25]};
+const STAY_LOC_DATA = {"labels": ["\u5bcc\u5c71\u5e02", "\u6c37\u898b\u5e02", "\u9ed2\u90e8\u5e02", "\u783a\u6ce2\u5e02", "\u9ad8\u5ca1\u5e02", "\u9b5a\u6d25\u5e02", "\u5357\u783a\u5e02", "\u5c04\u6c34\u5e02", "\u7acb\u5c71\u753a", "\u4e0a\u5e02\u753a"], "values": [408, 214, 145, 124, 107, 95, 81, 63, 42, 15]};
+const FOOD_ALL = {"labels": ["\u5bff\u53f8", "\u523a\u8eab\u30fb\u6d77\u9bae\u4e3c", "\u30b7\u30ed\u30a8\u30d3", "\u30d6\u30ea", "\u30ab\u30cb", "\u5bbf\u30fb\u30db\u30c6\u30eb\u306e\u98df\u4e8b", "\u305d\u306e\u4ed6\u306e\u9b5a\u4ecb\uff08\u30de\u30b0\u30ed\u30fb\u30a4\u30ab\u30fb\u30a8\u30d3\u30fb\u30bf\u30a4\u7b49\uff09", "\u91ce\u83dc\u30fb\u679c\u7269\u30fb\u7c73", "\u307e\u3059\u5bff\u3057", "\u306e\u3069\u3050\u308d", "\u305d\u3070\u30fb\u305d\u306e\u4ed6\u9eba", "\u30db\u30bf\u30eb\u30a4\u30ab", "\u30b9\u30a4\u30fc\u30c4\u30fb\u30d1\u30f3", "\u5bcc\u5c71\u725b\u30fb\u305d\u306e\u4ed6\u8089\u6599\u7406", "\u5bcc\u5c71\u306e\u90f7\u571f\u6599\u7406"], "values": [171, 164, 131, 87, 86, 58, 29, 28, 23, 20, 20, 19, 17, 16, 16]};
+const SIGHT_ALL = {"labels": ["\u9ed2\u90e8\u5ce1\u8c37\u9244\u9053", "\u6e29\u6cc9\uff08\u305d\u306e\u4ed6\u30fb\u5168\u822c\uff09", "\u96e8\u6674\u6d77\u5cb8", "\u7acb\u5c71\u9023\u5cf0\u306e\u773a\u671b", "\u5bbf\u30fb\u30db\u30c6\u30eb\u6ede\u5728", "\u5bcc\u5c71\u5e02\u30ac\u30e9\u30b9\u7f8e\u8853\u9928", "\u6c37\u898b\u30a8\u30ea\u30a2", "\u5bcc\u5c71\u6e7e\u306e\u773a\u671b", "\u5b87\u5948\u6708\u6e29\u6cc9", "\u4e94\u7b87\u5c71", "\u5bcc\u5c71\u5e02\u8857", "\u7d05\u8449\u30fb\u79cb\u306e\u666f\u89b3", "\u7acb\u5c71\u9ed2\u90e8\u30a2\u30eb\u30da\u30f3\u30eb\u30fc\u30c8", "\u56fd\u5b9d \u9ad8\u5ca1\u5c71\u745e\u9f8d\u5bfa", "\u65b0\u6e4a\u30fb\u5c04\u6c34\u30a8\u30ea\u30a2"], "values": [93, 62, 54, 52, 39, 32, 26, 24, 24, 22, 22, 21, 17, 16, 16]};
+
+// === チャート: 居住地 ===
+new Chart(document.getElementById('chartRegion'), {
+  type: 'doughnut',
+  data: { labels: REGION_DATA.labels, datasets: [{ data: REGION_DATA.values, backgroundColor: palette, borderColor: '#ffffff', borderWidth: 2 }] },
+  options: { responsive: true, maintainAspectRatio: false, cutout: '55%',
+    plugins: { legend: { position: 'right', labels: { font: { size: 11 } } },
+      tooltip: { callbacks: { label: (ctx) => { const total = ctx.dataset.data.reduce((a,b)=>a+b, 0); const pct = (ctx.parsed / total * 100).toFixed(1); return `${ctx.label}: ${ctx.parsed}件 (${pct}%)`; } } }
+    }
+  }
+});
+
+// === チャート: 性別 ===
+new Chart(document.getElementById('chartGender'), {
+  type: 'doughnut',
+  data: { labels: GENDER_DATA.labels, datasets: [{ data: GENDER_DATA.values, backgroundColor: [colors.teal, colors.primary, colors.rule], borderColor: '#ffffff', borderWidth: 2 }] },
+  options: { responsive: true, maintainAspectRatio: false, cutout: '55%',
+    plugins: { legend: { position: 'right' },
+      tooltip: { callbacks: { label: (ctx) => { const total = ctx.dataset.data.reduce((a,b)=>a+b, 0); const pct = (ctx.parsed / total * 100).toFixed(1); return `${ctx.label}: ${ctx.parsed}件 (${pct}%)`; } } }
+    }
+  }
+});
+
+// === チャート: 年代 ===
+new Chart(document.getElementById('chartAge'), {
+  type: 'bar',
+  data: { labels: AGE_DATA.labels, datasets: [{ data: AGE_DATA.values, backgroundColor: colors.primary, borderRadius: 0, barPercentage: 0.7 }] },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, grid: { color: '#e1eaee' } }, x: { grid: { display: false } } }
+  }
+});
+
+// === チャート: 同行者 ===
+new Chart(document.getElementById('chartCompanion'), {
+  type: 'bar',
+  data: { labels: COMPANION_DATA.labels, datasets: [{ data: COMPANION_DATA.values, backgroundColor: colors.teal, borderRadius: 0, barPercentage: 0.8 }] },
+  options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+    scales: { x: { beginAtZero: true, grid: { color: '#e1eaee' } }, y: { grid: { display: false } } }
+  }
+});
+
+// === チャート: 県内宿泊数 ===
+new Chart(document.getElementById('chartStay'), {
+  type: 'bar',
+  data: { labels: STAY_DATA.labels, datasets: [{ data: STAY_DATA.values, backgroundColor: colors.primarySoft, borderRadius: 0, barPercentage: 0.65 }] },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, grid: { color: '#e1eaee' } }, x: { grid: { display: false } } }
+  }
+});
+
+// === チャート: 宿泊先 ===
+new Chart(document.getElementById('chartStayLoc'), {
+  type: 'bar',
+  data: { labels: STAY_LOC_DATA.labels, datasets: [{ data: STAY_LOC_DATA.values, backgroundColor: colors.tealSoft, borderRadius: 0, barPercentage: 0.7 }] },
+  options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+    scales: { x: { beginAtZero: true, grid: { color: '#e1eaee' } }, y: { grid: { display: false } } }
+  }
+});
+
+// === チャート: 食 ===
+new Chart(document.getElementById('chartFood'), {
+  type: 'bar',
+  data: { labels: FOOD_ALL.labels,
+    datasets: [{ label: '言及件数', data: FOOD_ALL.values,
+      backgroundColor: colors.primary, borderRadius: 0, barPercentage: 0.75 }] },
+  options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+    scales: { x: { beginAtZero: true, grid: { color: '#e1eaee' } }, y: { grid: { display: false } } }
+  }
+});
+
+// === チャート: 観光 ===
+new Chart(document.getElementById('chartSight'), {
+  type: 'bar',
+  data: { labels: SIGHT_ALL.labels,
+    datasets: [{ label: '言及件数', data: SIGHT_ALL.values,
+      backgroundColor: colors.primary, borderRadius: 0, barPercentage: 0.75 }] },
+  options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+    scales: { x: { beginAtZero: true, grid: { color: '#e1eaee' } }, y: { grid: { display: false } } }
+  }
+});
+
+// === サイドバー制御スクリプト ===
+document.addEventListener('DOMContentLoaded', function() {
+  const sidebar = document.getElementById('sidebar');
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  const sidebarClose = document.getElementById('sidebarClose');
+  const sidebarOverlay = document.getElementById('sidebarOverlay');
+  const sidebarLinks = sidebar.querySelectorAll('a');
+
+  function openSidebar() {
+    sidebar.classList.add('open');
+    sidebarOverlay.classList.add('open');
+  }
+
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    sidebarOverlay.classList.remove('open');
+  }
+
+  // ボタンとオーバーレイのクリックイベント
+  sidebarToggle.addEventListener('click', openSidebar);
+  sidebarClose.addEventListener('click', closeSidebar);
+  sidebarOverlay.addEventListener('click', closeSidebar);
+
+  // サイドバー内のリンクをクリックした時、自動でサイドバーを閉じる
+  sidebarLinks.forEach(link => {
+    link.addEventListener('click', closeSidebar);
+  });
+});
+</script>
+
+</body>
+</html>
